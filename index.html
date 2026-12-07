@@ -323,6 +323,235 @@ font-size:18px;
 }
 
 
+
+/* SECTION SELECTOR */
+.section-tabs{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px;
+margin-bottom:35px;
+}
+
+.tab-card{
+font-family:inherit;
+color:white;
+background:rgba(255,255,255,0.05);
+border:2px solid transparent;
+padding:26px 20px;
+border-radius:20px;
+text-align:center;
+cursor:pointer;
+transition:0.3s;
+backdrop-filter:blur(10px);
+display:flex;
+flex-direction:column;
+align-items:center;
+gap:8px;
+}
+
+.tab-card .tab-icon{font-size:38px;}
+.tab-card .tab-label{font-size:20px;font-weight:500;}
+
+.tab-card:hover{
+transform:translateY(-5px);
+box-shadow:0 20px 40px rgba(0,0,0,0.4);
+}
+
+.tab-card.active{
+border-color:#38bdf8;
+background:rgba(56,189,248,0.12);
+box-shadow:0 10px 30px rgba(56,189,248,0.2);
+}
+
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+#panel-certs .cert-card{grid-row:auto;}
+#panel-projects .categories{margin-top:0;}
+
+.experience-section{margin-top:35px;}
+
+@media (max-width:700px){
+.section-tabs{grid-template-columns:1fr;}
+}
+
+
+/* MODERN CERTIFICATIONS */
+.cert-header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px;flex-wrap:wrap;}
+.cert-header h3{font-size:30px;font-weight:700;color:#f1f5f9;letter-spacing:-0.3px;}
+.cert-total{background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);color:#38bdf8;padding:8px 18px;border-radius:999px;font-size:15px;font-weight:500;}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.cert-group{--accent:#38bdf8;--accent2:#0ea5e9;position:relative;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:28px;overflow:hidden;backdrop-filter:blur(10px);box-shadow:0 10px 30px rgba(0,0,0,0.3);transition:0.3s;}
+.cert-group::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--accent),var(--accent2));}
+.cert-group::after{content:"";position:absolute;top:-60px;right:-60px;width:160px;height:160px;border-radius:50%;background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:0.12;pointer-events:none;}
+.cert-group:hover{transform:translateY(-6px);border-color:var(--accent);box-shadow:0 20px 40px rgba(0,0,0,0.5);}
+.cert-group.ibm{--accent:#3b82f6;--accent2:#38bdf8;}
+.cert-group.datacamp{--accent:#03ef62;--accent2:#05c46b;}
+.cert-group.alison{--accent:#f59e0b;--accent2:#f97316;}
+.cert-group.cisco{--accent:#00bceb;--accent2:#0ea5e9;}
+.cert-group-head{display:flex;align-items:center;gap:16px;margin-bottom:22px;}
+.cert-logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0;box-shadow:0 8px 20px rgba(0,0,0,0.3);}
+.cert-group-head h4{font-size:22px;font-weight:700;color:#f1f5f9;margin:0;}
+.cert-count{font-size:13px;color:#94a3b8;}
+.cert-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+.cert-list li{display:flex;align-items:center;gap:12px;background:rgba(15,23,42,0.6);border:1px solid rgba(255,255,255,0.05);padding:12px 16px;border-radius:12px;font-size:16px;color:#e2e8f0;transition:0.2s;}
+.cert-list li:hover{background:rgba(255,255,255,0.08);border-color:var(--accent);transform:translateX(4px);}
+.cert-check{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#0f172a;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+@media (max-width:700px){.cert-grid{grid-template-columns:1fr;}}
+
+
+/* MODERN EDUCATION */
+.edu-card.edu-modern{position:relative;overflow:hidden;display:block;padding:38px;background:linear-gradient(135deg,rgba(14,165,233,0.14),rgba(15,23,42,0.95) 55%);border:1px solid rgba(56,189,248,0.25);}
+.edu-card.edu-modern::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0ea5e9,#38bdf8,#a78bfa);}
+.edu-glow{position:absolute;top:-90px;right:-90px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#38bdf8 0%,transparent 70%);opacity:0.15;pointer-events:none;}
+.edu-top{display:flex;align-items:center;gap:22px;flex-wrap:wrap;position:relative;}
+.edu-logo{width:76px;height:76px;border-radius:20px;background:linear-gradient(135deg,#0ea5e9,#38bdf8);display:flex;align-items:center;justify-content:center;font-size:36px;flex-shrink:0;box-shadow:0 10px 25px rgba(56,189,248,0.3);}
+.edu-heading{flex:1;min-width:220px;}
+.edu-eyebrow{display:block;font-size:13px;letter-spacing:2px;text-transform:uppercase;color:#38bdf8;font-weight:500;margin-bottom:4px;}
+.edu-heading h3{font-size:30px;font-weight:700;color:#f1f5f9;letter-spacing:-0.4px;margin:0;}
+.edu-badge{background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.4);color:#38bdf8;padding:8px 18px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap;}
+.edu-timeline{position:relative;display:flex;gap:18px;margin-top:30px;padding-left:6px;}
+.edu-dot{width:14px;height:14px;border-radius:50%;background:#38bdf8;box-shadow:0 0 0 5px rgba(56,189,248,0.2);margin-top:8px;flex-shrink:0;}
+.edu-uni{font-size:21px;font-weight:600;color:#f1f5f9;margin-bottom:6px;}
+.edu-degree{font-size:17px;color:#cbd5e1;}
+.edu-chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;position:relative;}
+.edu-chips span{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);padding:9px 18px;border-radius:999px;font-size:15px;color:#e2e8f0;transition:0.2s;}
+.edu-chips span:hover{background:#38bdf8;color:#0f172a;border-color:#38bdf8;transform:translateY(-2px);}
+@media (max-width:700px){.edu-badge{white-space:normal;}}
+
+
+/* MODERN WORK EXPERIENCE */
+.exp-modern{--accent:#38bdf8;--accent2:#0ea5e9;--accent-rgb:56,189,248;background:linear-gradient(135deg,rgba(var(--accent-rgb),0.14),rgba(15,23,42,0.95) 55%);border-color:rgba(var(--accent-rgb),0.25);}
+.exp-modern.work{--accent:#38bdf8;--accent2:#0ea5e9;--accent-rgb:56,189,248;}
+.exp-modern.intern{--accent:#a78bfa;--accent2:#8b5cf6;--accent-rgb:139,92,246;}
+.exp-modern.qa{--accent:#f59e0b;--accent2:#f97316;--accent-rgb:249,115,22;}
+.edu-card.exp-modern::before{background:linear-gradient(90deg,var(--accent2),var(--accent));}
+.exp-modern .edu-glow{background:radial-gradient(circle,var(--accent) 0%,transparent 70%);}
+.exp-modern .edu-logo{background:linear-gradient(135deg,var(--accent2),var(--accent));box-shadow:0 10px 25px rgba(var(--accent-rgb),0.3);}
+.exp-modern .edu-eyebrow{color:var(--accent);}
+.exp-modern .edu-badge{background:rgba(var(--accent-rgb),0.12);border-color:rgba(var(--accent-rgb),0.4);color:var(--accent);}
+.exp-modern .edu-chips span:hover{background:var(--accent);border-color:var(--accent);}
+.exp-sub{font-size:17px;color:#cbd5e1;margin-top:6px;}
+.exp-list{list-style:none;margin:28px 0 0 0;padding:0;display:flex;flex-direction:column;gap:10px;position:relative;}
+.exp-list li{display:flex;align-items:flex-start;gap:12px;background:rgba(15,23,42,0.6);border:1px solid rgba(255,255,255,0.05);padding:12px 16px;border-radius:12px;font-size:16px;line-height:1.5;color:#e2e8f0;transition:0.2s;}
+.exp-list li:hover{background:rgba(255,255,255,0.08);border-color:var(--accent);transform:translateX(4px);}
+.exp-check{width:24px;height:24px;border-radius:50%;background:var(--accent);color:#0f172a;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;}
+
+
+/* ===== MODERN PROJECT CARDS ===== */
+.proj-modern.acc-web{--accent:#38bdf8;--accent-rgb:56,189,248;}
+.proj-tag.web{--c:#38bdf8;--c-rgb:56,189,248;}
+.proj-modern.acc-mobile{--accent:#a78bfa;--accent-rgb:167,139,250;}
+.proj-tag.mobile{--c:#a78bfa;--c-rgb:167,139,250;}
+.proj-modern.acc-ai{--accent:#f472b6;--accent-rgb:244,114,182;}
+.proj-tag.ai{--c:#f472b6;--c-rgb:244,114,182;}
+.proj-modern.acc-desktop{--accent:#2dd4bf;--accent-rgb:45,212,191;}
+.proj-tag.desktop{--c:#2dd4bf;--c-rgb:45,212,191;}
+.proj-modern.acc-iot{--accent:#4ade80;--accent-rgb:74,222,128;}
+.proj-tag.iot{--c:#4ade80;--c-rgb:74,222,128;}
+.proj-modern.acc-backend{--accent:#818cf8;--accent-rgb:129,140,248;}
+.proj-tag.backend{--c:#818cf8;--c-rgb:129,140,248;}
+.proj-modern.acc-security{--accent:#f87171;--accent-rgb:248,113,113;}
+.proj-tag.security{--c:#f87171;--c-rgb:248,113,113;}
+.proj-modern.acc-qa{--accent:#fb923c;--accent-rgb:251,146,60;}
+.proj-tag.qa{--c:#fb923c;--c-rgb:251,146,60;}
+
+#project-title{font-size:28px;font-weight:700;color:#fff;letter-spacing:-0.3px;margin:50px 0 30px;}
+
+.project.proj-modern{position:relative;overflow:hidden;
+  background:linear-gradient(135deg,rgba(var(--accent-rgb),0.12),rgba(15,23,42,0.95) 45%);
+  border:1px solid rgba(var(--accent-rgb),0.25);border-radius:20px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.35);}
+.project.proj-modern::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;
+  background:linear-gradient(90deg,var(--accent),rgba(var(--accent-rgb),0.35));}
+.project.proj-modern::after{content:"";position:absolute;top:-110px;right:-110px;width:300px;height:300px;border-radius:50%;
+  background:radial-gradient(circle,var(--accent) 0%,transparent 70%);opacity:0.12;pointer-events:none;}
+.project.proj-modern:hover{border-color:rgba(var(--accent-rgb),0.6);box-shadow:0 25px 50px rgba(0,0,0,0.55);}
+
+.proj-modern .project-content{position:relative;z-index:1;padding:40px;font-size:17px;line-height:1.7;}
+
+.proj-head{margin-bottom:6px;}
+.proj-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;}
+.proj-tag{background:rgba(var(--c-rgb),0.12);border:1px solid rgba(var(--c-rgb),0.4);color:var(--c);
+  padding:5px 14px;border-radius:999px;font-size:13px;font-weight:500;letter-spacing:0.3px;line-height:1.5;}
+.proj-modern .project-content h3{font-size:30px;font-weight:700;color:#f1f5f9;letter-spacing:-0.4px;line-height:1.25;margin:0 0 10px;}
+
+/* GitHub pill (overrides inline styles) */
+.proj-modern .project-content > a{display:inline-flex !important;align-items:center;gap:8px;margin:6px 0 24px !important;
+  padding:10px 22px !important;background:rgba(var(--accent-rgb),0.12) !important;
+  border:1px solid rgba(var(--accent-rgb),0.45) !important;border-radius:999px !important;
+  color:var(--accent) !important;font-size:14px !important;font-weight:500 !important;text-decoration:none !important;transition:0.2s !important;}
+.proj-modern .project-content > a:hover{background:var(--accent) !important;color:#0f172a !important;transform:translateY(-2px);}
+
+.proj-modern .project-content p{color:#cbd5e1;margin:0 0 14px;}
+.proj-modern .project-content strong,.proj-modern .project-content b{color:#f1f5f9;font-weight:600;}
+.proj-modern .project-content em{color:#94a3b8;}
+
+/* sub headings */
+.proj-modern .project-content h4{font-size:18px;font-weight:600;color:var(--accent);
+  margin:30px 0 14px;padding-left:14px;border-left:3px solid var(--accent);line-height:1.3;}
+.proj-modern .project-content h5{font-size:16px;font-weight:600;color:#e2e8f0;margin:20px 0 10px;}
+
+/* lists as modern rows */
+.proj-modern .project-content ul{list-style:none;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px;}
+.proj-modern .project-content ul li{position:relative;margin:0;padding:10px 16px 10px 50px;color:#e2e8f0;font-size:16px;line-height:1.55;
+  background:rgba(15,23,42,0.6);border:1px solid rgba(255,255,255,0.05);border-radius:12px;transition:0.2s;}
+.proj-modern .project-content ul li::before{content:"✓";position:absolute;left:14px;top:11px;width:22px;height:22px;border-radius:50%;
+  background:var(--accent);color:#0f172a;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+.proj-modern .project-content ul li:hover{background:rgba(255,255,255,0.08);border-color:rgba(var(--accent-rgb),0.6);transform:translateX(4px);}
+
+.proj-modern .project-content ol{list-style:none;counter-reset:step;margin:0 0 14px;padding:0;display:flex;flex-direction:column;gap:8px;}
+.proj-modern .project-content ol li{position:relative;counter-increment:step;margin:0;padding:10px 16px 10px 50px;color:#e2e8f0;font-size:16px;line-height:1.55;
+  background:rgba(15,23,42,0.6);border:1px solid rgba(255,255,255,0.05);border-radius:12px;}
+.proj-modern .project-content ol li::before{content:counter(step);position:absolute;left:14px;top:11px;width:22px;height:22px;border-radius:50%;
+  background:rgba(var(--accent-rgb),0.2);border:1px solid var(--accent);color:var(--accent);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;}
+
+/* inline code */
+.proj-modern .project-content code{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.1);padding:2px 8px;border-radius:6px;font-size:0.88em;color:var(--accent);}
+
+/* tables */
+.proj-modern .project-content table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 20px;font-size:15px;
+  border:1px solid rgba(255,255,255,0.1);border-radius:12px;overflow:hidden;}
+.proj-modern .project-content th{background:rgba(var(--accent-rgb),0.18);color:var(--accent);text-align:left;padding:12px 16px;font-weight:600;}
+.proj-modern .project-content td{background:rgba(15,23,42,0.6);color:#e2e8f0;padding:12px 16px;border-top:1px solid rgba(255,255,255,0.06);}
+
+/* images */
+.proj-modern .project-content img,.proj-modern > img{border-radius:14px;border:1px solid rgba(255,255,255,0.1);box-shadow:0 10px 30px rgba(0,0,0,0.4);margin:18px 0;}
+.proj-modern img{border-top:1px solid rgba(255,255,255,0.1);}
+
+@media (max-width:700px){
+  .proj-modern .project-content{padding:26px 20px;}
+  .proj-modern .project-content h3{font-size:24px;}
+}
+
+
+/* ===== MODERN HERO / INTRO ===== */
+.header.hero-modern{position:relative;overflow:hidden;gap:44px;padding:44px 48px;margin-bottom:10px;
+  background:linear-gradient(135deg,rgba(56,189,248,0.14),rgba(15,23,42,0.95) 55%);
+  border:1px solid rgba(56,189,248,0.25);border-radius:24px;box-shadow:0 20px 50px rgba(0,0,0,0.4);}
+.header.hero-modern::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,#0ea5e9,#38bdf8,#a78bfa);}
+.hero-glow{position:absolute;top:-130px;right:-100px;width:380px;height:380px;border-radius:50%;
+  background:radial-gradient(circle,#38bdf8 0%,transparent 70%);opacity:0.16;pointer-events:none;}
+.hero-photo{position:relative;flex-shrink:0;padding:5px;border-radius:50%;
+  background:linear-gradient(135deg,#38bdf8,#a78bfa);box-shadow:0 15px 40px rgba(56,189,248,0.3);}
+.header.hero-modern .hero-photo img{display:block;width:190px;height:190px;object-fit:cover;border-radius:50%;
+  border:5px solid #0f172a;margin:0;box-shadow:none;}
+.hero-text{position:relative;z-index:1;flex:1;min-width:0;}
+.hero-eyebrow{display:block;font-size:14px;letter-spacing:2px;text-transform:uppercase;color:#38bdf8;font-weight:500;margin-bottom:6px;}
+.hero-modern h1{font-size:50px;font-weight:700;letter-spacing:-1px;line-height:1.1;margin:0 0 18px;
+  background:linear-gradient(90deg,#fff,#bae6fd 60%,#c4b5fd);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;}
+.hero-modern .hero-text p{font-size:17px;line-height:1.75;color:#cbd5e1;margin:0 0 26px;max-width:880px;}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;align-items:stretch;}
+.hero-link{display:inline-flex;align-items:center;gap:8px;padding:11px 24px;border-radius:14px;font-size:15px;font-weight:500;text-decoration:none;
+  color:#0f172a;background:linear-gradient(135deg,#38bdf8,#0ea5e9);box-shadow:0 8px 20px rgba(56,189,248,0.3);transition:0.25s;}
+.hero-link:hover{transform:translateY(-3px);box-shadow:0 14px 28px rgba(56,189,248,0.45);}
+@media (max-width:800px){
+  .header.hero-modern{flex-direction:column;text-align:center;padding:34px 22px;gap:26px;}
+  .header.hero-modern .hero-photo img{width:150px;height:150px;}
+  .hero-modern h1{font-size:38px;}
+  .hero-actions{justify-content:center;}
+}
+
 </style>
 </head>
 
@@ -332,156 +561,193 @@ font-size:18px;
 
 <!-- HEADER -->
 
-<div class="header">
+<div class="header hero-modern">
+  <div class="hero-glow"></div>
 
-<img src="Images/image (3).png">
+  <div class="hero-photo">
+    <img src="Images/image (3).png" alt="Árvai Dávid">
+  </div>
 
-<div>
-<h1>Árvai Dávid</h1>
+   <div class="hero-text">
+    <h1>Árvai Dávid</h1>
 
-<p>
-  I studied Computer Science and have an interest in cybersecurity, software testing, and frontend development. 
-  I enjoy exploring new technologies, learning how things work, and building projects that help me develop my skills across these fields. 
-  I'm always eager to learn, experiment, and take on new challenges as I work towards a career in IT.
-</p>
+    <p>
+      I studied Computer Science and have an interest in <strong>cybersecurity</strong>, <strong>software testing</strong>, and <strong>frontend development</strong>.
+      I enjoy exploring new technologies, learning how things work, and building projects that help me develop my skills across these fields.
+      I'm always eager to learn, experiment, and take on new challenges as I work towards a career in IT.
+    </p>
 
-</div>
+    <div class="hero-actions">
+      <a class="hero-link" href="https://github.com/davidarvai" target="_blank" rel="noopener"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>GitHub</a>
+    </div>
+  </div>
 </div>
 
 <section class="education">
-  <!-- <h2>🎓 Education & Certifications</h2> -->
-  <div class="edu-grid">
 
-    
-    <div class="edu-card diploma" style="display:flex; align-items:center; gap:28px;">
-  <div style="width:70px; height:70px; border-radius:16px; background:linear-gradient(135deg,#0ea5e9,#38bdf8); display:flex; align-items:center; justify-content:center; font-size:32px; flex-shrink:0; box-shadow:0 8px 20px rgba(56,189,248,0.25);">🎓</div>
-  <div>
-    <h3 style="font-size:26px; font-weight:700; color:#f1f5f9; margin-bottom:12px; letter-spacing:-0.3px;">Education</h3>
-    <p class="school" style="font-size:20px; font-weight:600; color:#f1f5f9; letter-spacing:-0.2px;"> 📍 Sapientia Hungarian University of Transylvania</p>
-    <p class="school" style="font-size:20px; font-weight:600; color:#f1f5f9;">
-  👨‍💻 BSc in Computer Science <span style="color:#94a3b8; font-weight:500;">• Graduated 2025</span>
-</p>
-  </div>
+<!-- SECTION SELECTOR -->
+<div class="section-tabs">
+  <button type="button" class="tab-card" id="tab-education" onclick="showTab('education')">
+    <span class="tab-icon">🎓</span>
+    <span class="tab-label">Education</span>
+  </button>
+  <button type="button" class="tab-card" id="tab-certs" onclick="showTab('certs')">
+    <span class="tab-icon">📜</span>
+    <span class="tab-label">Certifications</span>
+  </button>
+  <button type="button" class="tab-card" id="tab-projects" onclick="showTab('projects')">
+    <span class="tab-icon">📂</span>
+    <span class="tab-label">Projects</span>
+  </button>
 </div>
 
-    
-    <div class="edu-card cert-card">
-        <div style="display:flex; align-items:center; gap:14px; margin-bottom:28px;">
-        <div style="width:70px; height:70px; border-radius:16px; background:linear-gradient(135deg,#0ea5e9,#38bdf8); display:flex; align-items:center; justify-content:center; font-size:22px; flex-shrink:0; box-shadow:0 6px 16px rgba(245,158,11,0.25);">📜</div>
-        <h3 style="font-size:26px; font-weight:700; color:#f1f5f9; margin-bottom:4px; letter-spacing:-0.3px;">Certifications</h3>
-    </div>
-      <div class="cert-badges">
-        <span>IBM Web Development</span>
-        <span>IBM Cybersecurity</span>
-        <span>IBM Introduction to UX Design</span>
-        <span>DataCamp: Data Ethics</span>
-        <span>DataCamp: Anomaly Detection</span>
-        <span>DataCamp: Cleaning Data</span>
-        <span>DataCamp: Data Security</span>
-        <span>DataCamp: Supervised Learning</span>
-        <span>DataCamp: Unsupervised Learning</span>
-        <span>Alison: Scrum Development</span>
-        <span>Alison: Frontend Development</span>
-        <span>Cisco: Introduction to Cybersecurity</span>
+<!-- PANEL: EDUCATION -->
+<div class="tab-panel" id="panel-education">
+  <div class="edu-grid">
+    <div class="edu-card diploma edu-modern">
+      <div class="edu-glow"></div>
+      <div class="edu-top">
+        <div class="edu-logo">🎓</div>
+        <div class="edu-heading">
+          <span class="edu-eyebrow">Education</span>
+          <h3>BSc in Computer Science</h3>
+        </div>
+        <span class="edu-badge">Graduated 2025</span>
+      </div>
+
+      <div class="edu-timeline">
+        <div class="edu-dot"></div>
+        <div class="edu-detail">
+          <div class="edu-uni">📍 Sapientia Hungarian University of Transylvania</div>
+          <div class="edu-degree">👨‍💻 Bachelor of Science • Computer Science</div>
+        </div>
+      </div>
+
+      <div class="edu-chips">
+        <span>🔒 Cybersecurity</span>
+        <span>🧪 Software Testing</span>
+        <span>🌐 Frontend Development</span>
       </div>
     </div>
 
+    <!-- WORK EXPERIENCE (only on first page) -->
+    <div class="edu-card experience-card edu-modern exp-modern work">
+      <div class="edu-glow"></div>
+      <div class="edu-top">
+        <div class="edu-logo">💼</div>
+        <div class="edu-heading">
+          <span class="edu-eyebrow">Work Experience</span>
+          <h3>Service Engineer → Sales Engineer</h3>
+        </div>
+        <span class="edu-badge">June 2025 – Present</span>
+      </div>
 
-<div class="edu-card experience-card">
+      <ul class="exp-list">
+        <li><span class="exp-check">✓</span>Technical problem solving and system analysis</li>
+        <li><span class="exp-check">✓</span>Understanding customer requirements and technical solutions</li>
+        <li><span class="exp-check">✓</span>Communication between technical and non-technical teams</li>
+      </ul>
 
-<div style="display:flex; align-items:center; gap:20px; margin-bottom:15px;">
-
-<div style="width:70px; height:70px; border-radius:16px; background:linear-gradient(135deg,#0ea5e9,#38bdf8); display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; box-shadow:0 8px 20px rgba(56,189,248,0.25);">
-💼
-</div>
-
-<div>
-<h3 style="font-size:24px; font-weight:700; color:#f1f5f9; margin-bottom:4px;">
-Work Experience
-</h3>
-
-<p class="school">
-Service Engineer → Sales Engineer | June 2025 – Present
-</p>
-</div>
-
-</div>
-
-    <ul class="experience-list">
-
-    <li>Technical problem solving and system analysis</li>
-
-    <li>Understanding customer requirements and technical solutions</li>
-
-    <li>Communication between technical and non-technical teams</li>
-
-    </ul>
-
-</div>
-
-<div class="edu-card experience-card">
-
-  <div style="display:flex; align-items:center; gap:20px; margin-bottom:15px;">
-
-    <div style="width:70px; height:70px; border-radius:16px; background:linear-gradient(135deg,#a78bfa,#8b5cf6); display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; box-shadow:0 8px 20px rgba(139,92,246,0.25);">
-      💻
+      <div class="edu-chips"><span>🛠 Problem Solving</span><span>🤝 Customer Requirements</span><span>💬 Communication</span></div>
     </div>
 
-    <div>
-      <h3 style="font-size:24px; font-weight:700; color:#f1f5f9; margin-bottom:4px;">
-        Internship
-      </h3>
-      <p class="school">
-        ABSZ Consulting Solutions SRL | Java Developer Intern
-      </p>
+    <div class="edu-card experience-card edu-modern exp-modern intern">
+      <div class="edu-glow"></div>
+      <div class="edu-top">
+        <div class="edu-logo">💻</div>
+        <div class="edu-heading">
+          <span class="edu-eyebrow">Internship</span>
+          <h3>Java Developer Intern</h3>
+          <div class="exp-sub">🏢 ABSZ Consulting Solutions SRL</div>
+        </div>
+      </div>
+
+      <ul class="exp-list">
+        <li><span class="exp-check">✓</span>Developed a Java-based music player application with playback and playlist functionality</li>
+        <li><span class="exp-check">✓</span>Implemented audio controls and applied object-oriented programming principles (OOP)</li>
+        <li><span class="exp-check">✓</span>Worked with structured code design and basic software architecture concepts</li>
+      </ul>
+
+      <div class="edu-chips"><span>☕ Java</span><span>🧩 OOP</span><span>🏗 Software Architecture</span></div>
     </div>
 
-  </div>
+    <div class="edu-card experience-card edu-modern exp-modern qa">
+      <div class="edu-glow"></div>
+      <div class="edu-top">
+        <div class="edu-logo">🧪</div>
+        <div class="edu-heading">
+          <span class="edu-eyebrow">QA Project</span>
+          <h3>Manual QA Assessment – Pre-Launch Website</h3>
+          <div class="exp-sub">🙋 Volunteer</div>
+        </div>
+        <span class="edu-badge">May 2025 – Present</span>
+      </div>
 
-  <ul class="experience-list">
+      <ul class="exp-list">
+        <li><span class="exp-check">✓</span>Conducted end-to-end manual exploratory and functional testing on a pre-launch website</li>
+        <li><span class="exp-check">✓</span>Tested critical user flows including authentication, profile stability, and checkout forms</li>
+        <li><span class="exp-check">✓</span>Identified high-severity bugs, input validation issues, and UI/UX inconsistencies</li>
+        <li><span class="exp-check">✓</span>Created detailed bug reports with reproduction steps and evidence on GitHub</li>
+      </ul>
 
-    <li>Developed a Java-based music player application with playback and playlist functionality</li>
-    <li>Implemented audio controls and applied object-oriented programming principles (OOP)</li>
-    <li>Worked with structured code design and basic software architecture concepts</li>
-
-  </ul>
-
-</div>
-
-
-<div class="edu-card experience-card">
-
-  <div style="display:flex; align-items:center; gap:20px; margin-bottom:15px;">
-
-    <div style="width:70px; height:70px; border-radius:16px; background:linear-gradient(135deg,#f59e0b,#f97316); display:flex; align-items:center; justify-content:center; font-size:26px; flex-shrink:0; box-shadow:0 8px 20px rgba(249,115,22,0.25);">
-      🧪
-    </div>
-
-    <div>
-      <h3 style="font-size:24px; font-weight:700; color:#f1f5f9; margin-bottom:4px;">
-        QA Project
-      </h3>
-      <p class="school">
-        Manual QA Assessment – Pre-Launch Website (Volunteer) | May 2025 – Present
-      </p>
+      <div class="edu-chips"><span>🔍 Exploratory Testing</span><span>🐞 Bug Reporting</span><span>🐙 GitHub</span></div>
     </div>
 
   </div>
-
-  <ul class="experience-list">
-
-    <li>Conducted end-to-end manual exploratory and functional testing on a pre-launch website</li>
-    <li>Tested critical user flows including authentication, profile stability, and checkout forms</li>
-    <li>Identified high-severity bugs, input validation issues, and UI/UX inconsistencies</li>
-    <li>Created detailed bug reports with reproduction steps and evidence on GitHub</li>
-
-  </ul>
-
 </div>
 
+<!-- PANEL: CERTIFICATIONS -->
+<div class="tab-panel" id="panel-certs">
+  <div class="cert-header">
+    <h3>Certifications</h3>
+    <span class="cert-total">12 certificates</span>
   </div>
-</section>
+  <div class="cert-grid">
+    <div class="cert-group ibm">
+      <div class="cert-group-head">
+        <div class="cert-logo">🔷</div>
+        <div>
+          <h4>IBM</h4>
+          <span class="cert-count">3 certificates</span>
+        </div>
+      </div>
+      <ul class="cert-list"><li><span class="cert-check">✓</span>IBM Web Development</li><li><span class="cert-check">✓</span>IBM Cybersecurity</li><li><span class="cert-check">✓</span>IBM Introduction to UX Design</li></ul>
+    </div>
+    <div class="cert-group datacamp">
+      <div class="cert-group-head">
+        <div class="cert-logo">📊</div>
+        <div>
+          <h4>DataCamp</h4>
+          <span class="cert-count">6 certificates</span>
+        </div>
+      </div>
+      <ul class="cert-list"><li><span class="cert-check">✓</span>Data Ethics</li><li><span class="cert-check">✓</span>Anomaly Detection</li><li><span class="cert-check">✓</span>Cleaning Data</li><li><span class="cert-check">✓</span>Data Security</li><li><span class="cert-check">✓</span>Supervised Learning</li><li><span class="cert-check">✓</span>Unsupervised Learning</li></ul>
+    </div>
+    <div class="cert-group alison">
+      <div class="cert-group-head">
+        <div class="cert-logo">🎯</div>
+        <div>
+          <h4>Alison</h4>
+          <span class="cert-count">2 certificates</span>
+        </div>
+      </div>
+      <ul class="cert-list"><li><span class="cert-check">✓</span>Scrum Development</li><li><span class="cert-check">✓</span>Frontend Development</li></ul>
+    </div>
+    <div class="cert-group cisco">
+      <div class="cert-group-head">
+        <div class="cert-logo">🌐</div>
+        <div>
+          <h4>Cisco</h4>
+          <span class="cert-count">1 certificate</span>
+        </div>
+      </div>
+      <ul class="cert-list"><li><span class="cert-check">✓</span>Introduction to Cybersecurity</li></ul>
+    </div>
+  </div>
+</div>
 
+<!-- PANEL: PROJECTS -->
+<div class="tab-panel" id="panel-projects">
 <!-- CATEGORY CARDS -->
 
 <div class="category-grid"></div>
@@ -552,11 +818,14 @@ Service Engineer → Sales Engineer | June 2025 – Present
 
 <div class="projects"></div>
 
-<div class="project web">
+<div class="project web proj-modern acc-web">
 
 <div class="project-content">
 
- <h3>🎧 Radio Player App</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag web">🌐 Web</span></div>
+<h3>🎧 Radio Player App</h3>
+</div>
 
       <a href="https://github.com/davidarvai/PlayWave" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -620,11 +889,14 @@ Service Engineer → Sales Engineer | June 2025 – Present
 </div>
 
 
-<div class="project web">
+<div class="project web proj-modern acc-web">
 
 <div class="project-content">
 
-    <h3>Website Project — Node.js & Express</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag web">🌐 Web</span></div>
+<h3>Website Project — Node.js & Express</h3>
+</div>
 
     <a href="https://github.com/davidarvai/Website_project" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -669,11 +941,14 @@ Service Engineer → Sales Engineer | June 2025 – Present
 </div>
 
 
-<div class="project mobile">
+<div class="project mobile proj-modern acc-mobile">
 
 <div class="project-content">
 
-        <h3>Recipe App — Android & Kotlin</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag mobile">📱 Mobile Apps</span></div>
+<h3>Recipe App — Android & Kotlin</h3>
+</div>
 
           <a href="https://github.com/davidarvai/Android" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -719,11 +994,14 @@ Service Engineer → Sales Engineer | June 2025 – Present
 </div>
 
 
-<div class="project desktop">
+<div class="project desktop proj-modern acc-desktop">
 
 <div class="project-content">
 
- <h3>EventCalendar</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag desktop">🖥 Desktop</span></div>
+<h3>EventCalendar</h3>
+</div>
 
     <a href="https://github.com/davidarvai/EventCalendar" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -771,11 +1049,14 @@ Service Engineer → Sales Engineer | June 2025 – Present
 </div>
 
 
-<div class="project backend">
+<div class="project backend proj-modern acc-backend">
 
 <div class="project-content">
 
-    <h3>Employee System — Unit Tests</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag backend">⚙️ Backend / APIs</span></div>
+<h3>Employee System — Unit Tests</h3>
+</div>
 
     <a href="https://github.com/davidarvai/Software_Testing_Project" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -818,11 +1099,14 @@ Service Engineer → Sales Engineer | June 2025 – Present
 
 
 
-<div class="project desktop">
+<div class="project desktop proj-modern acc-desktop">
 
 <div class="project-content">
 
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag desktop">🖥 Desktop</span></div>
 <h3>Coin-Flipping Game — Haskell</h3>
+</div>
 
   <a href="https://github.com/davidarvai/Coin-Flipping-Game" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -847,11 +1131,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 </div>
 
 
-<div class="project mobile">
+<div class="project mobile proj-modern acc-mobile">
 
 <div class="project-content">
 
-     <h3>Music Player App — Android</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag mobile">📱 Mobile Apps</span></div>
+<h3>Music Player App — Android</h3>
+</div>
 
        <a href="https://github.com/davidarvai/Music_Player_App" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -889,11 +1176,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 </div>
 
 
-<div class="project web">
+<div class="project web proj-modern acc-web">
 
 <div class="project-content">
 
-        <h3>Database Project: Movie Management System</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag web">🌐 Web</span></div>
+<h3>Database Project: Movie Management System</h3>
+</div>
 
           <a href="https://github.com/davidarvai/SQL_project" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -919,11 +1209,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 </div>
 
 
-<div class="project iot">
+<div class="project iot proj-modern acc-iot">
 
 <div class="project-content">
 
- <h3>ESP32-WROOM Fan Controller System</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag iot">🔌 IoT</span></div>
+<h3>ESP32-WROOM Fan Controller System</h3>
+</div>
 
         <a href="https://github.com/davidarvai/Esp_Project" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -972,12 +1265,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 
 
 
-<div class="project mobile">
+<div class="project mobile proj-modern acc-mobile">
 
 <div class="project-content">
 
-
-        <h3>BusCheck — Bus Tracking & Route Finder (Team project)</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag mobile">📱 Mobile Apps</span></div>
+<h3>BusCheck — Bus Tracking & Route Finder (Team project)</h3>
+</div>
 
         <a href="https://github.com/LorinczNorbertAttila/BusCheck" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1018,11 +1313,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 </div>
 
 
-<div class="project web">
+<div class="project web proj-modern acc-web">
 
 <div class="project-content">
 
- <h3>PHP Basic Task Manager</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag web">🌐 Web</span></div>
+<h3>PHP Basic Task Manager</h3>
+</div>
 
     <a href="https://github.com/davidarvai/Php_basic-task-manager" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1066,11 +1364,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 </div>
 
 
-<div class="project security">
+<div class="project security proj-modern acc-security">
 
 <div class="project-content">
 
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag security">🔒 Networking / Security</span></div>
 <h3>Python Port Scanner</h3>
+</div>
 
        <a href="https://github.com/davidarvai/Port_Scanner" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1107,12 +1408,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 
 
 
-<div class="project ai web">
+<div class="project ai web proj-modern acc-ai">
 
 <div class="project-content">
 
- 
-  <h3>Brain Tumor Detection and Segmentation — Deep Learning</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag ai">🧠 AI / ML</span><span class="proj-tag web">🌐 Web</span></div>
+<h3>Brain Tumor Detection and Segmentation — Deep Learning</h3>
+</div>
 
 
       <a href="https://github.com/davidarvai/BrainTumorSegmentation" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
@@ -1216,12 +1519,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 
 
 
-<div class="project desktop">
+<div class="project desktop proj-modern acc-desktop">
 
 <div class="project-content">
 
-
- <h3>Client-Server Application — Tkinter & Socket</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag desktop">🖥 Desktop</span></div>
+<h3>Client-Server Application — Tkinter & Socket</h3>
+</div>
      
 
      <a href="https://github.com/davidarvai/Client-Server" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
@@ -1267,9 +1572,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 </div>
 
 
-<div class="project web">
-  <div class="project-content">
-    <h3>Personal Portfolio Website — HTML, CSS & JavaScript</h3>
+<div class="project web proj-modern acc-web">
+
+<div class="project-content">
+
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag web">🌐 Web</span></div>
+<h3>Personal Portfolio Website — HTML, CSS & JavaScript</h3>
+</div>
 
     <a href="https://github.com/davidarvai/My-Portfolio-Website" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1307,9 +1617,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 
 
 
-<div class="project iot">
-  <div class="project-content">
-    <h3>FPGA-Based Distance Measurement System — UKDA_Project 2024</h3>
+<div class="project iot proj-modern acc-iot">
+
+<div class="project-content">
+
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag iot">🔌 IoT</span></div>
+<h3>FPGA-Based Distance Measurement System — UKDA_Project 2024</h3>
+</div>
 
     <a href="https://github.com/davidarvai/UKDA_Project" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1426,9 +1741,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 
 
 
-<div class="project backend">
-  <div class="project-content">
-    <h3>DevOps Docker Node.js Demo Project — Node.js, Express, Docker & Docker Compose</h3>
+<div class="project backend proj-modern acc-backend">
+
+<div class="project-content">
+
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag backend">⚙️ Backend / APIs</span></div>
+<h3>DevOps Docker Node.js Demo Project — Node.js, Express, Docker & Docker Compose</h3>
+</div>
 
     <a href="https://github.com/davidarvai/Devops-Flask-app" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1478,9 +1798,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 </div>
 
 
-<div class="project web">
-  <div class="project-content">
-    <h3>Finance Dashboard — React, TypeScript, Vite & Vitest</h3>
+<div class="project web proj-modern acc-web">
+
+<div class="project-content">
+
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag web">🌐 Web</span></div>
+<h3>Finance Dashboard — React, TypeScript, Vite & Vitest</h3>
+</div>
 
     <a href="https://github.com/davidarvai/finance-dashboard" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1564,9 +1889,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 </div>
 
 
-<div class="project security">
-  <div class="project-content">
-    <h3>PySafe Vault — Python CLI Password Manager</h3>
+<div class="project security proj-modern acc-security">
+
+<div class="project-content">
+
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag security">🔒 Networking / Security</span></div>
+<h3>PySafe Vault — Python CLI Password Manager</h3>
+</div>
 
       <a href="https://github.com/davidarvai/PySafe-Vault" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1641,9 +1971,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 </div>
 
 
-<div class="project security">
-  <div class="project-content">
-    <h3>PyNet Scanner — Python Network Reconnaissance Tool</h3>
+<div class="project security proj-modern acc-security">
+
+<div class="project-content">
+
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag security">🔒 Networking / Security</span></div>
+<h3>PyNet Scanner — Python Network Reconnaissance Tool</h3>
+</div>
 
      <a href="https://github.com/davidarvai/PyNet-Scanner" target="_blank" style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
@@ -1724,11 +2059,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 </div>
 
 
-<div class="project qa">
+<div class="project qa proj-modern acc-qa">
 
-    <div class="project-content">
+<div class="project-content">
 
-        <h3>Postman API Testing — JSONPlaceholder REST API</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag qa">🧪 QA Testing</span></div>
+<h3>Postman API Testing — JSONPlaceholder REST API</h3>
+</div>
 
         <a href="https://github.com/davidarvai/postman-api-testing" target="_blank"
            style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
@@ -1822,11 +2160,14 @@ The program allows you to simulate flipping a set number of coins and achieving 
 
 </div>
 
-<div class="project qa">
+<div class="project qa proj-modern acc-qa">
 
 <div class="project-content">
 
-    <h3>Manual QA Test Report — Website Bug Findings</h3>
+<div class="proj-head">
+<div class="proj-tags"><span class="proj-tag qa">🧪 QA Testing</span></div>
+<h3>Manual QA Test Report — Website Bug Findings</h3>
+</div>
 
     <a href="https://github.com/davidarvai/QA_Test_Report_Website" target="_blank"
        style="display:inline-flex; align-items:center; gap:8px; margin-top:10px; margin-bottom:20px; padding:10px 20px; background:rgba(255,255,255,0.07); border:1px solid rgba(255,255,255,0.15); border-radius:50px; color:#e2e8f0; font-size:14px; font-weight:500; text-decoration:none; transition:all 0.2s;">
@@ -1889,12 +2230,26 @@ The program allows you to simulate flipping a set number of coins and achieving 
   
 
 </div>
+</div><!-- /categories -->
+</div><!-- /panel-projects -->
+
+</section>
 
 <footer>© 2026 — Portfolio</footer>
 
 </div>
 
 <script>
+
+function showTab(name){
+  ['education','certs','projects'].forEach(function(id){
+    document.getElementById('panel-' + id).classList.toggle('active', id === name);
+    document.getElementById('tab-' + id).classList.toggle('active', id === name);
+  });
+}
+
+// alapértelmezetten az Education látszik
+showTab('education');
 
 function showCategory(category) {
 
