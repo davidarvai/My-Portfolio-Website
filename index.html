@@ -555,6 +555,19 @@ box-shadow:0 10px 30px rgba(56,189,248,0.2);
   .hero-actions{justify-content:center;}
 }
 
+
+/* CERTIFICATIONS: all cards in a single row */
+.cert-grid{display:flex;flex-wrap:nowrap;align-items:stretch;gap:16px;overflow-x:auto;padding:4px 2px 14px;scroll-snap-type:x proximity;}
+.cert-grid::-webkit-scrollbar{height:8px;}
+.cert-grid::-webkit-scrollbar-thumb{background:rgba(56,189,248,0.35);border-radius:8px;}
+.cert-grid .cert-group{flex:1 1 0;min-width:235px;padding:22px 18px;scroll-snap-align:start;}
+.cert-grid .cert-group-head{gap:12px;margin-bottom:18px;}
+.cert-grid .cert-logo{width:46px;height:46px;font-size:22px;border-radius:12px;}
+.cert-grid .cert-group-head h4{font-size:19px;}
+.cert-grid .cert-list{gap:8px;}
+.cert-grid .cert-list li{padding:10px 12px;font-size:14.5px;line-height:1.4;gap:10px;}
+.cert-grid .cert-check{width:20px;height:20px;font-size:11px;}
+
 </style>
 </head>
 
@@ -684,7 +697,7 @@ box-shadow:0 10px 30px rgba(56,189,248,0.2);
           <h3>Manual QA Assessment – Pre-Launch Website</h3>
           <div class="exp-sub">🙋 Volunteer</div>
         </div>
-        <span class="edu-badge">May 2025 – Aug 2025</span>
+        <span class="edu-badge">May 2025 – Present</span>
       </div>
 
       <ul class="exp-list">
